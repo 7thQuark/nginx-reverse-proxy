@@ -1,0 +1,13 @@
+services:
+  app:
+    build: ./app
+    # No "ports:" here. Only Nginx can reach this container.
+
+  nginx:
+    image: nginx:1.27
+    ports:
+      - "8080:80"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - app
